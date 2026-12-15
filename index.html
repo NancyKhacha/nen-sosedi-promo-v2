@@ -105,7 +105,8 @@ p{margin:0}
 
 /* ================= что внутри ================= */
 .sec{padding:96px 0}
-.hook{font:700 clamp(30px,8.6vw,64px)/1.02 var(--f-cond);text-transform:uppercase;max-width:15em}
+.inside .h2{font-size:clamp(50px,15vw,132px);margin-bottom:16px}
+.hook{font:500 clamp(21px,5.6vw,30px)/1.3 var(--f-head);color:var(--paper);max-width:24em}
 .ribbon{margin:44px 0 40px;overflow:hidden}
 .ribbon__track{display:flex;gap:12px;width:max-content;padding-left:var(--pad);transform:translateX(var(--rx,0px));will-change:transform}
 .ribbon img{height:clamp(260px,46vh,480px);width:auto;aspect-ratio:9/16;object-fit:cover;border:2px solid var(--paper)}
@@ -247,6 +248,22 @@ p{margin:0}
 
 <main>
 
+<section class="sec inside" aria-labelledby="h-inside">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-inside">Что вы&nbsp;получите</h2>
+    <p class="hook">Роман о&nbsp;том, как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было дальше.</p>
+  </div>
+  <div class="ribbon" id="RB" aria-hidden="true"><div class="ribbon__track"><img src="img/13.jpg" alt="" loading="lazy"><img src="img/17.jpg" alt="" loading="lazy"><img src="img/27.jpg" alt="" loading="lazy"><img src="img/36.jpg" alt="" loading="lazy"><img src="img/41.jpg" alt="" loading="lazy"><img src="img/28.jpg" alt="" loading="lazy"><img src="img/47.jpg" alt="" loading="lazy"><img src="img/24.jpg" alt="" loading="lazy"><img src="img/44.jpg" alt="" loading="lazy"><img src="img/49.jpg" alt="" loading="lazy"><img src="img/26.jpg" alt="" loading="lazy"><img src="img/53.jpg" alt="" loading="lazy"></div></div>
+  <div class="wrap">
+    <ul class="what">
+      <li>Его можно читать, смотреть в&nbsp;картинках и&nbsp;слушать.</li>
+      <li>После каждой главы разбор врачей и&nbsp;психологов, <span>тоже с&nbsp;озвучкой.</span></li>
+      <li>Первая консультация в&nbsp;Балансити в&nbsp;подарок, обычно она стоит 5&nbsp;000&nbsp;₽. Прийти можно вдвоем. <span>Балансити&nbsp;— онлайн-сервис семейных, детских и&nbsp;подростковых психологов: из&nbsp;пятидесяти кандидатов туда берут одного.</span></li>
+      <li>Доступ навсегда, без&nbsp;подписки.</li>
+    </ul>
+  </div>
+</section>
+
 <section class="prolog" id="prolog" aria-labelledby="h-prolog">
   <div class="wrap">
     <h2 class="h2 chrome" id="h-prolog">Пролог</h2>
@@ -302,21 +319,7 @@ p{margin:0}
   </div>
 </section>
 
-<section class="sec inside" aria-labelledby="h-inside">
-  <div class="wrap">
-    <h2 class="h2 chrome" id="h-inside">Что внутри</h2>
-    <p class="hook">Роман о&nbsp;том, как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было дальше.</p>
-  </div>
-  <div class="ribbon" id="RB" aria-hidden="true"><div class="ribbon__track"><img src="img/13.jpg" alt="" loading="lazy"><img src="img/17.jpg" alt="" loading="lazy"><img src="img/27.jpg" alt="" loading="lazy"><img src="img/36.jpg" alt="" loading="lazy"><img src="img/41.jpg" alt="" loading="lazy"><img src="img/28.jpg" alt="" loading="lazy"><img src="img/47.jpg" alt="" loading="lazy"><img src="img/24.jpg" alt="" loading="lazy"><img src="img/44.jpg" alt="" loading="lazy"><img src="img/49.jpg" alt="" loading="lazy"><img src="img/26.jpg" alt="" loading="lazy"><img src="img/53.jpg" alt="" loading="lazy"></div></div>
-  <div class="wrap">
-    <ul class="what">
-      <li>Его можно читать, смотреть в&nbsp;картинках и&nbsp;слушать.</li>
-      <li>После каждой главы разбор врачей и&nbsp;психологов, <span>тоже с&nbsp;озвучкой.</span></li>
-      <li>Первая консультация в&nbsp;Балансити в&nbsp;подарок, обычно она стоит 5&nbsp;000&nbsp;₽. Прийти можно вдвоем. <span>Балансити&nbsp;— онлайн-сервис семейных, детских и&nbsp;подростковых психологов: из&nbsp;пятидесяти кандидатов туда берут одного.</span></li>
-      <li>Доступ навсегда, без&nbsp;подписки.</li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- ВОПРОСЫ -->
 <section class="sec faq" aria-labelledby="h-faq" style="padding-top:40px">
