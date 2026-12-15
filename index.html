@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мы стали соседями? Первый в истории полезный графический роман</title>
+<meta name="description" content="Как остаться любовниками, если стали родителями. Графический роман о реальной паре и разборы врачей и психологов после каждой главы. Курс «Нет, это нормально» и Балансити, 18+.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;700;800&family=Fira+Sans:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/11.jpg">
+<style>
+:root{
+  --ink:#050505; --ink-2:#0d0d0d; --paper:#ECE7DE; --paper-2:#B9B3A8; --dim:#8E8880;
+  --red:#E2382D; --line:rgba(236,231,222,.55);
+  --f-cond:"Fira Sans Extra Condensed","Fira Sans",system-ui,sans-serif;
+  --f-head:"Fira Sans",system-ui,sans-serif;
+  --f-text:"Onest",system-ui,sans-serif;
+  --bar:76px; --pad:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--f-text);padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1120px,100% - 2*var(--pad));margin-inline:auto}
+.red{color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* хром: мягкий блик, который проходит по буквам */
+.chrome{background:linear-gradient(100deg,#9c9892 0%,#f6f3ee 16%,#a8a39b 30%,#7c7871 44%,#efebe4 58%,#b3aea6 72%,#fbf9f5 86%,#9c9892 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-160% 0}}
+
+/* ---------- обложка ---------- */
+.cover{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.cover__stage{position:absolute;inset:0}
+.cover__strip{position:absolute;inset:0;overflow:hidden}
+.cover__strip img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.04 + var(--p,0)*.12));transform-origin:50% 30%}
+.cover__strip--a,.cover__strip--m{display:none}
+.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(to top,rgba(5,5,5,.96) 18%,rgba(5,5,5,.6) 60%,rgba(5,5,5,0));pointer-events:none}
+.logos{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px}
+.logos img{height:26px;width:auto}
+.logos .x{font:500 14px/1 var(--f-head);color:var(--paper-2)}
+.age{position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top));right:var(--pad);font:600 12px/1 var(--f-head);color:var(--paper-2);border:1px solid var(--line);padding:5px 6px 4px}
+.thought{position:absolute;z-index:2;max-width:46%;font:500 italic 15px/1.3 var(--f-text);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.thought.on{opacity:1;transform:none}
+.thought--a{right:7%;top:35%;text-align:right}
+.thought--m{left:6%;top:31%}
+.cover__text{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--bar) + 10px);padding-inline:var(--pad)}
+.cover h1{margin:0;font-weight:inherit}
+.kicker{display:block;font:700 15px/1.1 var(--f-cond);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;transition:filter .8s}
+.kicker.lit{filter:brightness(1.35) drop-shadow(0 0 10px rgba(255,255,255,.25))}
+.utp{display:block;font:800 clamp(44px,12.8vw,132px)/.9 var(--f-cond);text-transform:uppercase;letter-spacing:-.005em;color:var(--paper)}
+.utp .red{color:var(--red)}
+.cover__sub{margin-top:12px;font:500 16px/1.35 var(--f-head);color:var(--paper-2);max-width:26em}
+
+/* ---------- общие разделы ---------- */
+.sec{padding:96px 0}
+.h2{margin:0 0 28px;font:800 clamp(38px,11vw,88px)/.92 var(--f-cond);text-transform:uppercase;letter-spacing:.005em}
+.lead{font:500 21px/1.45 var(--f-head);max-width:34em}
+.body p+p{margin-top:1em}
+.body{max-width:38em;color:var(--paper-2)}
+.body strong{color:var(--paper);font-weight:600}
+[data-rv]{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+
+/* реальная пара: строки проявляются */
+.real .lead+.lead{margin-top:1.1em}
+.real .lead{color:var(--paper-2)}
+.real .lead em{font-style:normal;color:var(--paper)}
+
+/* знакомые мысли: уведомления поверх ночного окна */
+.night{position:relative}
+.night__bg{position:relative;height:100svh;overflow:hidden}
+.night__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(calc(1.02 + var(--p,0)*.08))}
+.night__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,.75),rgba(5,5,5,.15) 30%,rgba(5,5,5,.2) 60%,rgba(5,5,5,.95))}
+.night__ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:72px var(--pad) calc(var(--bar) + 30px)}
+.night__ui .h2{margin-bottom:22px}
+.stack{position:relative;flex:1;max-width:420px;width:100%}
+.note{position:absolute;left:0;right:0;top:0;background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:16px;padding:13px 16px 14px;font:500 16px/1.35 var(--f-text);color:#f4f2ee;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease;opacity:0;transform:translateY(-14px) scale(.96)}
+.note.n0{opacity:1;transform:none}
+.note.n1{opacity:.62;transform:translateY(74px) scale(.97)}
+.note.n2{opacity:.3;transform:translateY(140px) scale(.94)}
+.note.gone{opacity:0;transform:translateY(190px) scale(.9)}
+.answer{font:700 clamp(28px,7.6vw,46px)/1.05 var(--f-cond);text-transform:uppercase;letter-spacing:.01em}
+.list-static{display:none}
+
+/* цифры */
+.nums{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:30px}
+.nums li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end;border-top:1px solid rgba(236,231,222,.18);padding-top:18px}
+.nums b{font:800 clamp(64px,22vw,150px)/.85 var(--f-cond);font-variant-numeric:tabular-nums;min-width:2.1ch}
+.nums span{color:var(--paper-2);font-size:17px}
+
+/* ---------- пролог ---------- */
+.prolog{padding-top:96px}
+.intro{font:italic 400 18px/1.6 var(--f-text);color:var(--paper-2);max-width:38em}
+.modes{position:sticky;top:0;z-index:20;margin-top:28px;background:rgba(5,5,5,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(236,231,222,.14)}
+.modes .wrap{display:flex;gap:22px;align-items:center;height:52px}
+.modes button{appearance:none;background:none;border:0;padding:6px 0;color:var(--dim);font:600 16px/1 var(--f-head);cursor:pointer}
+.modes button[aria-selected=true]{color:var(--paper)}
+.modes .fold{margin-left:auto}
+.pane[hidden]{display:none}
+.pane--media{padding:36px 0 12px}
+.pane--media audio{width:100%;max-width:560px}
+.pane--media video{width:min(420px,100%);aspect-ratio:9/16;background:#000;border:2px solid var(--paper)}
+
+/* сцена комикса */
+.comic{padding-top:24px}
+.scene{position:relative;padding:44px 0}
+.pnl{position:relative;margin:0;border:2px solid var(--paper);overflow:hidden;aspect-ratio:9/16;background:#111;transform:rotate(var(--tilt,0deg))}
+.pnl img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.03 + var(--p,0)*.1)) translateY(calc((var(--p,0) - .5) * -3%))}
+.inset{position:absolute;z-index:3;width:44%;border:2px solid var(--paper);aspect-ratio:9/16;overflow:hidden;background:#111;box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(var(--tilt,2deg)) translateY(calc((.5 - var(--p,0)) * 60px))}
+.inset img{width:100%;height:100%;object-fit:cover}
+.inset--sq{aspect-ratio:1/1}
+.cap{position:relative;z-index:4;background:var(--ink-2);border:1px solid var(--line);padding:16px 18px;font-size:17px;line-height:1.6;color:#e2ddd4}
+.cap p+p{margin-top:.9em}
+.cap .stamp{display:block;font:700 15px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);margin-bottom:8px}
+.big{font:700 clamp(30px,8.4vw,58px)/1.04 var(--f-cond);text-transform:uppercase;letter-spacing:.005em;color:var(--paper);margin:0}
+.big .red{color:var(--red)}
+.cap.from-l{transform:translateX(-24px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.cap.from-r{transform:translateX(24px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.cap.in{transform:none;opacity:1}
+.loose{max-width:38em;color:#e2ddd4}
+.loose p+p{margin-top:1em}
+
+/* камера въезжает в кадр */
+.push{position:relative;height:230vh}
+.push__stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.push__frame{position:relative;width:min(88vw,calc(78svh*9/16));aspect-ratio:9/16;border:2px solid var(--paper);overflow:hidden;transform-origin:44% 86%;transform:scale(calc(1 + var(--q,0) * var(--k,1.7)));border-color:rgba(236,231,222,calc(1 - var(--q,0)*1.6))}
+.push__frame img{width:100%;height:100%;object-fit:cover}
+.push__cap{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--bar) + 18px);max-width:30em;opacity:calc((var(--q,0) - .45) * 4);margin-inline:auto}
+
+/* жесткая склейка на полный экран */
+.cut{position:relative}
+.cut__bg{position:sticky;top:0;height:100svh;overflow:hidden}
+.cut__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cut__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,0) 30%,rgba(5,5,5,.55) 70%,rgba(5,5,5,.9))}
+.cut__body{position:relative;z-index:2;margin-top:-62svh;padding-bottom:20svh}
+.cut__body .big{margin-bottom:28svh;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.cut__body .cap+.cap{margin-top:24px}
+
+/* пик: сорок сантиметров */
+.gap{position:relative;height:330vh}
+.gap__stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:52px 0 calc(var(--bar) + 8px)}
+.gap__img{position:relative;width:min(80vw,calc(54svh*9/16));aspect-ratio:9/16}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;border:2px solid var(--paper);background:#111}
+.half img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover}
+.half--l{left:0;border-right-width:1px;transform:translateX(calc(var(--g,0px) / -2))}
+.half--r{right:0;border-left-width:1px;transform:translateX(calc(var(--g,0px) / 2))}
+.half--l img{left:0}.half--r img{right:0}
+.gap__caps{position:relative;width:min(92vw,30em);min-height:5.6em}
+.gap__caps .cap{position:absolute;inset:0 0 auto 0;transition:opacity .5s}
+.gap__caps .c1{opacity:var(--o1,0)}
+.gap__caps .c2{opacity:var(--o2,0)}
+
+/* ---------- что внутри ---------- */
+.inside .hook{font:700 clamp(30px,8.6vw,64px)/1.02 var(--f-cond);text-transform:uppercase;max-width:15em}
+.ribbon{margin:44px 0 40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ribbon__track{display:flex;gap:12px;width:max-content;animation:ride 80s linear infinite}
+.ribbon img{height:clamp(240px,40vh,440px);width:auto;aspect-ratio:9/16;object-fit:cover;border:2px solid var(--paper)}
+@keyframes ride{to{transform:translateX(-50%)}}
+.what{list-style:none;margin:0;padding:0;max-width:40em}
+.what li{padding:18px 0;border-top:1px solid rgba(236,231,222,.18);font:500 19px/1.45 var(--f-head);color:var(--paper)}
+.what li span{color:var(--paper-2);font-weight:400;font-family:var(--f-text);font-size:17px}
+
+/* ---------- вопросы ---------- */
+.faq details{border-top:1px solid rgba(236,231,222,.18);max-width:44em}
+.faq details:last-child{border-bottom:1px solid rgba(236,231,222,.18)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:600 19px/1.35 var(--f-head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--f-head);color:var(--paper-2);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--paper-2);max-width:38em}
+
+/* ---------- подвал ---------- */
+.foot{padding:48px 0 40px;border-top:1px solid rgba(236,231,222,.14);color:var(--dim);font-size:14px}
+.foot .logos{position:static;justify-content:flex-start;margin-bottom:18px}
+.foot nav{display:flex;gap:22px;margin-top:10px}
+
+/* ---------- кнопка ---------- */
+.buy{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(5,5,5,.97) 70%,rgba(5,5,5,0));display:flex;justify-content:center}
+.buy__in{display:flex;gap:10px;width:100%;max-width:520px}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;padding:0 18px;border-radius:3px;font:700 17px/1 var(--f-head);text-decoration:none;letter-spacing:.01em;white-space:nowrap;transition:background-color .2s,color .2s}
+.btn--buy{flex:1.7;background:var(--paper);color:var(--ink)}
+.btn--buy:hover{background:#fff}
+.btn--gift{flex:1;border:1.5px solid var(--paper);color:var(--paper)}
+.btn--gift:hover{background:rgba(236,231,222,.1)}
+.btn:focus-visible,.modes button:focus-visible,.faq summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- телефон: сцены ---------- */
+@media (max-width:899px){
+  .scene .pnl{width:100%}
+  .scene .cap{width:92%}
+  .scene .caps .cap:first-child{margin-top:-56px}
+  .scene .caps .cap+.cap{margin-top:14px}
+  .scene--r .cap{margin-left:auto}
+  .scene .inset{top:26px;right:-6px}
+  .scene--r .inset{right:auto;left:-6px}
+  .scene .cap.solo{margin-top:0;width:100%}
+}
+
+/* ---------- десктоп ---------- */
+@media (min-width:900px){
+  :root{--pad:32px}
+  body{font-size:18px}
+  .cover__strip{inset:9vh auto auto auto;height:64vh;width:calc(64vh*9/16);border:2px solid var(--paper)}
+  .cover__strip--a,.cover__strip--m{display:block}
+  .cover__strip--a{left:calc(50% - 64vh*9/16*1.5 - 22px);transform:rotate(-.7deg)}
+  .cover__strip--c{left:calc(50% - 64vh*9/16/2)}
+  .cover__strip--m{left:calc(50% + 64vh*9/16/2 + 22px);transform:rotate(.6deg)}
+  .cover::after{height:34%}
+  .logos{top:2.4vh}
+  .thought{max-width:none;width:100%;text-align:center;left:0;right:0;font-size:16px}
+  .thought--a,.thought--m{top:auto;bottom:24%}
+  .cover__text{bottom:calc(var(--bar) + 6px);text-align:center}
+  .kicker{font-size:17px}
+  .utp{font-size:clamp(46px,6.2vw,92px)}
+  .cover__sub{margin-inline:auto;font-size:19px}
+  .sec{padding:140px 0}
+  .night__ui{padding:110px max(var(--pad),calc(50% - 560px)) 60px}
+  .nums{grid-template-columns:repeat(3,1fr);gap:40px}
+  .nums li{display:block}
+  .nums span{display:block;margin-top:10px}
+  .scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:70px 0}
+  .scene .pnl{height:84vh;width:auto;justify-self:end}
+  .scene--r .pnl{order:2;justify-self:start}
+  .scene .inset{width:min(16vw,220px);bottom:-30px;left:calc(50% - 32px - 84vh*9/16 - 70px)}
+  .scene--r .inset{left:auto;right:calc(50% - 32px - 84vh*9/16 - 70px)}
+  .scene .caps{display:grid;gap:22px;max-width:30em}
+  .scene--r .caps{justify-self:end}
+  .push__cap{bottom:auto;top:60%}
+  .cut__body{margin-top:-60vh}
+  .night__bg{display:flex;justify-content:flex-end;align-items:center;padding:0 max(32px,calc(50% - 560px))}
+  .night__bg img{width:auto;height:84vh;aspect-ratio:9/16;border:2px solid var(--paper)}
+  .night__bg::after{display:none}
+  .stack{max-width:440px}
+  .push__frame{--k:.75}
+  .cut__bg{display:flex;justify-content:center}
+  .cut__bg img{width:auto;height:100%;aspect-ratio:9/16}
+  .cut__bg::after{background:linear-gradient(90deg,rgba(5,5,5,.9),rgba(5,5,5,0) 30%,rgba(5,5,5,0) 70%,rgba(5,5,5,.9))}
+  .cut__body .cap{max-width:24em!important}
+  .cut__body .big{max-width:8em}
+  .gap__stage{flex-direction:row;gap:56px}
+  .gap__img{width:calc(80svh*9/16)}
+  .gap__caps{width:26em;min-height:9em}
+}
+
+/* ---------- без анимации ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-rv],.cap.from-l,.cap.from-r{opacity:1!important;transform:none!important}
+  .cover__strip img,.pnl img,.night__bg img{transform:none!important}
+  .inset{transform:rotate(var(--tilt,2deg))!important}
+  .thought--a .t:not(:first-child),.thought--m .t:not(:first-child){display:none}
+  .thought{opacity:1;transform:none}
+  .stack{display:none}.list-static{display:block;list-style:none;margin:0 0 18px;padding:0;max-width:30em}
+  .list-static li{padding:6px 0;font-style:italic}
+  .night__bg{height:auto;min-height:100svh}
+  .night__ui{position:relative;inset:auto;margin-top:-100svh}
+  .push,.gap{height:auto}
+  .push__stage,.gap__stage{position:relative;height:auto;padding:40px 0}
+  .push__frame{transform:none;border-color:var(--paper)}
+  .push__cap{position:relative;opacity:1;bottom:auto;top:auto;margin-top:20px}
+  .gap__caps .cap{position:relative;opacity:1}
+  .gap__caps .cap+.cap{margin-top:14px}
+  .ribbon__track{width:auto;overflow-x:auto}
+  .ribbon__track img[aria-hidden]{display:none}
+  .chrome{color:var(--paper);background:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ОБЛОЖКА -->
+<header class="cover" data-p>
+  <div class="logos">
+    <img src="img/logo-nen.svg" alt="Нет, это нормально" width="58" height="26">
+    <span class="x" aria-hidden="true">×</span>
+    <img src="img/logo-balansity.svg" alt="Балансити" width="118" height="26">
+  </div>
+  <span class="age" aria-label="Только для взрослых">18+</span>
+  <div class="cover__stage" aria-hidden="true">
+    <div class="cover__strip cover__strip--a"><img src="img/18.jpg" alt=""><p class="thought thought--a" data-who="a"></p></div>
+    <div class="cover__strip cover__strip--c"><img src="img/11.jpg" alt="" fetchpriority="high">
+      <p class="thought thought--a" data-who="a" data-mobile></p><p class="thought thought--m" data-who="m" data-mobile></p></div>
+    <div class="cover__strip cover__strip--m"><img src="img/35.jpg" alt=""><p class="thought thought--m" data-who="m"></p></div>
+  </div>
+  <div class="cover__text">
+    <h1><span class="kicker chrome">Мы&nbsp;стали соседями?</span><span class="utp">Первый в&nbsp;истории <span class="red">полезный</span> графический роман</span></h1>
+    <p class="cover__sub">Как остаться любовниками, если стали родителями</p>
+  </div>
+</header>
+
+<main>
+
+<!-- РЕАЛЬНАЯ ПАРА -->
+<section class="sec real" aria-labelledby="h-real">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-real" data-rv>Основано на&nbsp;реальной истории одной пары</h2>
+    <p class="lead" data-rv>Аню и&nbsp;Максима (имена изменены) мы&nbsp;нашли среди читателей «Нет, это нормально». Они согласились рассказать нам историю своей жизни без&nbsp;прикрас: как познакомились, как ждали ребенка и&nbsp;как в&nbsp;<span class="nowrap">какой-то</span> момент <em>каждый решил, что другой его разлюбил.</em></p>
+    <p class="lead" data-rv>Ничего необычного с&nbsp;ними не&nbsp;случилось. Так или&nbsp;почти так живут в&nbsp;первые годы с&nbsp;ребенком очень многие пары, только рассказывают об&nbsp;этом редко, даже друг другу. Мы&nbsp;сделали этот курс, чтобы помочь парам не&nbsp;стать соседями.</p>
+    <p class="lead" data-rv>Каждую главу сопровождает разбор врачей и&nbsp;психологов: почему с&nbsp;парой так случилось и&nbsp;что делать, если это происходит с&nbsp;вами.</p>
+  </div>
+</section>
+
+<!-- ЗНАКОМЫЕ МЫСЛИ -->
+<section class="night" aria-labelledby="h-night" data-p>
+  <div class="night__bg"><img src="img/32.jpg" alt="" loading="lazy"></div>
+  <div class="night__ui">
+    <h2 class="h2 chrome" id="h-night">Знакомые мысли?</h2>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <ul class="list-static" id="thoughts">
+      <li>«Вдруг секс навредит ребенку?»</li>
+      <li>«Почему мне больно, если врач сказал, что все зажило?»</li>
+      <li>«Сижу в&nbsp;машине у&nbsp;дома и&nbsp;не&nbsp;хочу подниматься»</li>
+      <li>«Секса не&nbsp;хочется совсем. Со&nbsp;мной <span class="nowrap">что-то</span> не&nbsp;так?»</li>
+      <li>«К&nbsp;вечеру не&nbsp;хочется, чтобы меня <span class="nowrap">кто-то</span> касался»</li>
+      <li>«Что&nbsp;бы&nbsp;я&nbsp;ни&nbsp;сделал дома, все не&nbsp;так»</li>
+      <li>«Я&nbsp;все делаю сама, а&nbsp;он&nbsp;даже не&nbsp;замечает»</li>
+      <li>«Опять поругались <span class="nowrap">из-за</span>&nbsp;немытой кружки»</li>
+      <li>«Мы&nbsp;разговариваем только о&nbsp;подгузниках»</li>
+      <li>«С&nbsp;кем он&nbsp;переписывается по&nbsp;ночам?»</li>
+      <li>«В&nbsp;нашей кровати теперь трое»</li>
+    </ul>
+    <p class="answer">На&nbsp;каждую из&nbsp;них есть ответ.</p>
+  </div>
+</section>
+
+<!-- ЦИФРЫ -->
+<section class="sec" aria-labelledby="h-nums">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-nums" data-rv>Ни&nbsp;одного совета «по&nbsp;опыту подруги»</h2>
+    <p class="lead" data-rv>Курс построен на&nbsp;доказательной медицине: каждый совет в&nbsp;разборах опирается на&nbsp;исследования, клинические рекомендации и&nbsp;мнение специалистов.</p>
+    <ul class="nums">
+      <li data-rv><b class="chrome" data-count="250">250</b><span>исследований. У&nbsp;каждого разбора свой список источников.</span></li>
+      <li data-rv><b class="chrome" data-count="37">37</b><span>клинических рекомендаций и&nbsp;медицинских справочников.</span></li>
+      <li data-rv><b class="chrome" data-count="51">51</b><span>эксперт, от&nbsp;акушеров-гинекологов до&nbsp;сексологов.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ПРОЛОГ -->
+<section class="prolog" id="prolog" aria-labelledby="h-prolog">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-prolog" data-rv>Пролог</h2>
+    <p class="intro" data-rv>Почти девять лет назад, в&nbsp;феврале, Аня поцеловала Максима на&nbsp;эскалаторе станции «Чистые пруды». До&nbsp;этого они четыре часа просидели в&nbsp;кофейне на&nbsp;Чистопрудном бульваре, в&nbsp;двух шагах от&nbsp;метро, чтобы обсудить офис, который ее&nbsp;бюро проектировало для&nbsp;его банка, и&nbsp;не&nbsp;обсудили ни&nbsp;одной стены. На&nbsp;эскалаторе она встала на&nbsp;ступеньку выше, их&nbsp;глаза оказались на&nbsp;одной высоте, и&nbsp;лестница медленно везла их&nbsp;вниз, в&nbsp;теплый гул метро, а&nbsp;они смотрели друг на&nbsp;друга так, будто внизу ничего не&nbsp;было. Потом была однушка на&nbsp;Бауманской, где по&nbsp;выходным они не&nbsp;одевались до&nbsp;вечера и&nbsp;засыпали, переплетя ноги. Потом свадьба, ипотека, квартира у&nbsp;станции в&nbsp;получасе от&nbsp;Москвы и&nbsp;две полоски, которых оба ждали. В&nbsp;ноябре родился сын. Через одиннадцать месяцев они лежали в&nbsp;одной кровати спиной друг к&nbsp;другу, и&nbsp;каждый был уверен, что другой его разлюбил.</p>
+  </div>
+
+  <div class="modes" role="tablist" aria-label="Пролог">
+    <div class="wrap">
+      <button role="tab" aria-selected="true" aria-controls="m-read" id="t-read">Читать</button>
+      <button role="tab" aria-selected="false" aria-controls="m-listen" id="t-listen">Слушать</button>
+      <button role="tab" aria-selected="false" aria-controls="m-watch" id="t-watch">Смотреть</button>
+      <button class="fold" id="fold" aria-controls="m-read" aria-expanded="true">Свернуть</button>
+    </div>
+  </div>
+
+  <div class="pane pane--media" id="m-listen" role="tabpanel" aria-labelledby="t-listen" hidden>
+    <div class="wrap"><audio controls preload="none" src="media/prolog.mp3"></audio></div>
+  </div>
+  <div class="pane pane--media" id="m-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
+    <div class="wrap"><video controls playsinline preload="none" poster="img/poster.jpg" data-src="media/prolog-video.mp4"></video></div>
+  </div>
+
+  <div class="pane comic" id="m-read" role="tabpanel" aria-labelledby="t-read">
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.6deg"><img src="img/12.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><span class="stamp">11&nbsp;ноября, 3:40. Тиме без&nbsp;трех дней год</span><p class="big">В&nbsp;ночь, когда Аня Соколова впервые всерьез подумала о&nbsp;<span class="red">разводе</span>, до&nbsp;первого дня рождения ее&nbsp;сына оставалось три дня.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.5deg"><img src="img/13.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset" style="--tilt:3deg"><img src="img/14.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>Тима проснулся в&nbsp;3:10, в&nbsp;третий раз за&nbsp;ночь, и&nbsp;теперь сосал левую грудь с&nbsp;упорством человека, который отстаивает свое право: задремывал, вздрагивал и&nbsp;начинал снова. Аня сидела, подложив под&nbsp;спину две подушки, и&nbsp;не&nbsp;включала ночник. От&nbsp;света сын просыпался окончательно, и&nbsp;за&nbsp;одиннадцать месяцев она научилась жить в&nbsp;темноте, как живут в&nbsp;квартире, где давно знают каждый угол: менять подгузник, нащупывать соску, пить воду из&nbsp;бутылки на&nbsp;полу, плакать без&nbsp;звука.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.4deg"><img src="img/17.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Максим спал на&nbsp;своей половине лицом к&nbsp;стене. Одеяло он, как всегда, утянул к&nbsp;себе, и&nbsp;над&nbsp;краем торчало его плечо, широкое и&nbsp;чужое, как спинка кресла в&nbsp;зале ожидания.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.6deg"><img src="img/16.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset inset--sq" style="--tilt:-2.5deg"><img src="img/22.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p class="big">Аня смотрела на&nbsp;это плечо и&nbsp;думала, что <span class="red">может жить без&nbsp;него.</span></p></div>
+        <div class="cap from-l"><p>Мысль приходила и&nbsp;раньше, после ссор, и&nbsp;к&nbsp;утру уходила, как уходит температура. Но&nbsp;в&nbsp;ту&nbsp;ночь они не&nbsp;ссорились. Вечером Максим спросил, купить&nbsp;ли&nbsp;завтра творог, она ответила «купи», и&nbsp;это был весь их&nbsp;разговор за&nbsp;день. Аня не&nbsp;злилась и&nbsp;не&nbsp;плакала. Она раскладывала будущее так&nbsp;же, как раскладывала смету для&nbsp;заказчика, по&nbsp;строчкам. Однушка в&nbsp;Ярославле, в&nbsp;соседнем доме с&nbsp;родителями. Мама по&nbsp;вечерам забирает Тиму на&nbsp;час. Никто не&nbsp;вздыхает, когда она в&nbsp;девять вечера говорит «я&nbsp;спать». Никто не&nbsp;ищет по&nbsp;всей квартире свои черные носки и&nbsp;не&nbsp;спрашивает про&nbsp;них таким голосом, будто у&nbsp;него украли паспорт.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.5deg"><img src="img/24.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Смета сошлась, и&nbsp;от&nbsp;этого Ане стало страшно. Тогда, на&nbsp;эскалаторе, она не&nbsp;поверила&nbsp;бы, что такая смета вообще может сойтись.</p></div>
+        <div class="cap from-r"><p>В&nbsp;тот февральский вечер от&nbsp;его пальто пахло морозом. Потом, на&nbsp;Бауманской, она засыпала, уткнувшись носом ему между лопаток, где кожа пахла сильнее всего&nbsp;— хлебом и&nbsp;<span class="nowrap">чем-то</span> его собственным, и&nbsp;говорила, что по&nbsp;этому запаху найдет его в&nbsp;любой толпе. Теперь его спина была на&nbsp;расстоянии вытянутой руки, и&nbsp;так Аня не&nbsp;засыпала уже очень давно.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" style="padding-bottom:0">
+      <div class="cap solo from-l" style="max-width:30em"><p>Было 3:40. Она запомнила время, как запоминают время аварии.</p></div>
+    </div>
+
+    <section class="push" data-pin aria-label="В 3:52">
+      <div class="push__stage">
+        <div class="push__frame"><img src="img/26.jpg" alt="" loading="lazy"></div>
+        <div class="cap push__cap"><p class="big">В&nbsp;3:52&nbsp;мигнул телефон на&nbsp;тумбочке Максима.</p></div>
+      </div>
+    </section>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.5deg"><img src="img/27.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>Аня не&nbsp;собиралась смотреть. Она посмотрела, потому что это был единственный свет в&nbsp;комнате, а&nbsp;на&nbsp;свет в&nbsp;темноте смотрят все, даже мотыльки и&nbsp;жены. На&nbsp;экране стояло имя, «<span class="red">Вика</span>», и&nbsp;начало сообщения: «Ты&nbsp;еще не&nbsp;спишь? Я&nbsp;опять…» Остальное не&nbsp;поместилось.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.6deg"><img src="img/28.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Экран погорел полминуты и&nbsp;погас. Тима отпустил грудь и&nbsp;уснул, раскинув руки, как человек, который сделал за&nbsp;ночь все, что мог. Аня не&nbsp;шевелилась.</p></div>
+        <div class="cap from-r"><p>Она знала, кто такая Вика. Коллега из&nbsp;соседнего отдела, двадцать девять лет. Максим упоминал ее&nbsp;раза три, всегда между делом, и&nbsp;поэтому Аня запомнила имя.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.4deg"><img src="img/34.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset inset--sq" style="--tilt:2.5deg"><img src="img/30.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>У&nbsp;Ани тоже была тайна. Она лежала в&nbsp;ящике тумбочки, под&nbsp;тюбиком крема для&nbsp;сосков: блистер таблеток, которые выписал психиатр. Максим про&nbsp;них не&nbsp;знал. Он&nbsp;не&nbsp;знал, что в&nbsp;первую зиму она месяц плакала каждый день и&nbsp;однажды ночью, на&nbsp;кормлении, поймала себя на&nbsp;мысли, что всем было&nbsp;бы&nbsp;лучше без&nbsp;нее. Он&nbsp;не&nbsp;знал, что от&nbsp;таблеток слезы ушли, а&nbsp;вместе с&nbsp;ними ушло и&nbsp;желание, тихо, как уходят гости, которых никто не&nbsp;провожает. Рассказать о&nbsp;первом было стыдно, о&nbsp;втором еще стыднее. Тело исправно делало свою работу: кормило, носило, не&nbsp;спало. В&nbsp;душе Аня теперь мылась быстро, как моют посуду, и&nbsp;в&nbsp;зеркало не&nbsp;смотрела.</p></div>
+      </div>
+    </div>
+
+    <section class="cut" aria-label="Максим не спал">
+      <div class="cut__bg"><img src="img/36.jpg" alt="" loading="lazy"></div>
+      <div class="cut__body wrap">
+        <p class="big" data-rv style="font-size:clamp(44px,13vw,120px)">Максим не&nbsp;спал.</p>
+        <div class="cap from-l" style="max-width:30em"><p>Он&nbsp;проснулся вместе с&nbsp;сыном в&nbsp;3:10&nbsp;и&nbsp;лежал, отвернувшись, и&nbsp;старался дышать медленно и&nbsp;глубоко, как во&nbsp;сне. За&nbsp;этот год он&nbsp;снова научился притворяться спящим, хотя думал, что разучился еще в&nbsp;школе. Если повернуться, Аня скажет «спи, тебе на&nbsp;работу». Скажет устало и&nbsp;вежливо, и&nbsp;эта вежливость будет хуже крика.</p></div>
+        <div class="cap from-l" style="max-width:30em"><p>По&nbsp;ее&nbsp;дыханию он&nbsp;знал, что она тоже не&nbsp;спит. Раньше зимой она совала ему под&nbsp;одеяло ледяные ступни, прямо на&nbsp;икры, и&nbsp;он&nbsp;ругался, но&nbsp;не&nbsp;отодвигался, пока они не&nbsp;отогреются. Весь этот год ее&nbsp;ноги оставались на&nbsp;ее&nbsp;половине.</p></div>
+        <div class="cap from-l" style="max-width:30em"><p>Он&nbsp;слышал, как зажужжал телефон, и&nbsp;знал, кто пишет. Вика третью неделю писала ему по&nbsp;ночам: у&nbsp;нее была бессонница, у&nbsp;него сын. Они переписывались о&nbsp;сериалах, о&nbsp;начальнике и&nbsp;о&nbsp;гречке в&nbsp;столовой. И&nbsp;еще о&nbsp;том, о&nbsp;чем Максим не&nbsp;говорил никому.</p></div>
+      </div>
+    </section>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.5deg"><img src="img/41.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset" style="--tilt:-3deg"><img src="img/44.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Вике он&nbsp;написал, что каждый вечер, вернувшись с&nbsp;работы, двадцать минут сидит в&nbsp;машине на&nbsp;подземной парковке, на&nbsp;месте 214, и&nbsp;не&nbsp;может заставить себя подняться домой. Не&nbsp;включает музыку, не&nbsp;открывает телефон. Сидит и&nbsp;смотрит на&nbsp;бетонную стену с&nbsp;номером, будто там написано <span class="nowrap">что-то</span> еще. Он&nbsp;написал, что дома все делает не&nbsp;так: не&nbsp;так держит сына, не&nbsp;так одевает, не&nbsp;так укачивает. Что на&nbsp;прошлой неделе наорал на&nbsp;стиральную машину, а&nbsp;потом сидел на&nbsp;полу в&nbsp;ванной и&nbsp;не&nbsp;понимал, кто этот человек.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.6deg"><img src="img/45.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset inset--sq" style="--tilt:2deg"><img src="img/42.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>Вика ответила: «<span class="red">Ты&nbsp;просто очень устал</span>». Максим перечитал эти четыре слова раз десять. Никто не&nbsp;говорил ему этого целый год.</p></div>
+        <div class="cap from-l"><p>Жене он&nbsp;ничего такого не&nbsp;говорил. Мужчины не&nbsp;жалуются, мужчины решают. Только решать было нечего: то, что с&nbsp;ним происходило, не&nbsp;помещалось ни&nbsp;в&nbsp;одну таблицу, и&nbsp;от&nbsp;этого он&nbsp;злился еще сильнее.</p></div>
+        <div class="cap from-l"><p>Он&nbsp;лежал и&nbsp;думал, что жена его разлюбила. Когда он&nbsp;входил в&nbsp;комнату, она переставала улыбаться, как при&nbsp;начальнике. Он&nbsp;не&nbsp;помнил, когда она в&nbsp;последний раз обнимала его первой.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.4deg"><img src="img/47.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Хуже всего было то, что он&nbsp;ее&nbsp;хотел. Даже сейчас, в&nbsp;четвертом часу, после трех побудок, он&nbsp;помнил родинку у&nbsp;нее под&nbsp;левой лопаткой, которую она сама никогда не&nbsp;видела, и&nbsp;ему было стыдно, будто он&nbsp;хочет чужую жену. Он&nbsp;вытянул руку поверх одеяла, ладонью вниз, у&nbsp;самого края своей половины.</p></div>
+      </div>
+    </div>
+
+    <section class="gap" data-pin aria-label="Сорок сантиметров">
+      <div class="gap__stage">
+        <div class="gap__img" role="img" aria-label="Аня и Максим лежат по разные стороны кровати">
+          <div class="half half--l"><img src="img/39.jpg" alt="" loading="lazy"></div>
+          <div class="half half--r"><img src="img/39.jpg" alt="" loading="lazy"></div>
+        </div>
+        <div class="gap__caps">
+          <div class="cap c1"><p class="big">Между ними на&nbsp;кровати было <span class="red">сантиметров сорок.</span></p></div>
+          <div class="cap c2"><p class="big">До&nbsp;утра ни&nbsp;один из&nbsp;них эти сорок сантиметров не&nbsp;пересек.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.5deg"><img src="img/49.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>В&nbsp;6:15&nbsp;зазвонил будильник. Максим выключил его с&nbsp;первой ноты, оделся в&nbsp;темноте и&nbsp;наклонился над&nbsp;сыном. Тима спал на&nbsp;спине, закинув руки за&nbsp;голову, <span class="nowrap">точь-в-точь</span> как спал сам Максим. Максим поцеловал его в&nbsp;макушку, теплую и&nbsp;пахнущую молоком. Жену он&nbsp;целовать не&nbsp;стал, чтобы не&nbsp;разбудить.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene" data-p>
+      <figure class="pnl" style="--tilt:-.6deg"><img src="img/51.jpg" alt="" loading="lazy"></figure>
+      <figure class="inset" style="--tilt:3deg"><img src="img/52.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-r"><p>Аня слышала, как хлопнула дверь и&nbsp;загудел лифт. Она дождалась, пока гул стихнет, взяла телефон и&nbsp;набрала в&nbsp;поиске: «<span class="red">как понять, что муж изменяет</span>».</p></div>
+      </div>
+    </div>
+
+    <div class="wrap scene scene--r" data-p>
+      <figure class="pnl" style="--tilt:.3deg"><img src="img/53.jpg" alt="" loading="lazy"></figure>
+      <div class="caps">
+        <div class="cap from-l"><p>Через три дня Тиме исполнялся год. Торт с&nbsp;большой голубой единицей свекровь заказала еще в&nbsp;октябре.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ЧТО ВНУТРИ -->
+<section class="sec inside" aria-labelledby="h-inside">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-inside" data-rv>Что внутри</h2>
+    <p class="hook" data-rv>Роман о&nbsp;том, как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было дальше.</p>
+  </div>
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      <img src="img/15.jpg" alt="" loading="lazy"><img src="img/19.jpg" alt="" loading="lazy"><img src="img/31.jpg" alt="" loading="lazy"><img src="img/20.jpg" alt="" loading="lazy"><img src="img/29.jpg" alt="" loading="lazy"><img src="img/43.jpg" alt="" loading="lazy"><img src="img/23.jpg" alt="" loading="lazy"><img src="img/33.jpg" alt="" loading="lazy"><img src="img/21.jpg" alt="" loading="lazy"><img src="img/25.jpg" alt="" loading="lazy"><img src="img/48.jpg" alt="" loading="lazy"><img src="img/50.jpg" alt="" loading="lazy"><img src="img/38.jpg" alt="" loading="lazy">
+      <img src="img/15.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/19.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/31.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/20.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/29.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/43.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/23.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/33.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/21.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/25.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/48.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/50.jpg" alt="" aria-hidden="true" loading="lazy"><img src="img/38.jpg" alt="" aria-hidden="true" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="what">
+      <li data-rv>Его можно читать, смотреть в&nbsp;картинках и&nbsp;слушать.</li>
+      <li data-rv>После каждой главы разбор врачей и&nbsp;психологов, <span>тоже с&nbsp;озвучкой.</span></li>
+      <li data-rv>Первая консультация в&nbsp;Балансити в&nbsp;подарок, обычно она стоит 5&nbsp;000&nbsp;₽. Прийти можно вдвоем. <span>Балансити&nbsp;— онлайн-сервис семейных, детских и&nbsp;подростковых психологов: из&nbsp;пятидесяти кандидатов туда берут одного.</span></li>
+      <li data-rv>Доступ навсегда, без&nbsp;подписки.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section class="sec faq" aria-labelledby="h-faq" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="h2 chrome" id="h-faq" data-rv>Вопросы</h2>
+    <details><summary>Мы&nbsp;только ждем ребенка. Не&nbsp;рано?</summary><p>Нет. Многое начинается еще в&nbsp;беременность: страх навредить ребенку, ссоры о&nbsp;том, кто будет вставать ночью. О&nbsp;таком проще договориться заранее.</p></details>
+    <details><summary>Ребенку уже два года. Не&nbsp;поздно?</summary><p>Нет. Много разборов о&nbsp;жизни после первого года: желание, которое не&nbsp;возвращается, ссоры <span class="nowrap">из-за</span>&nbsp;мелочей, совместный сон, второй ребенок.</p></details>
+    <details><summary>Это мне или&nbsp;мужу?</summary><p>Обоим. Роман написан и&nbsp;ее&nbsp;глазами, и&nbsp;его, а&nbsp;в&nbsp;каждом разборе есть страница «Для&nbsp;него», ее&nbsp;можно переслать мужу целиком.</p></details>
+    <details><summary>А&nbsp;послушать можно?</summary><p>Да. Озвучен весь курс: и&nbsp;роман, и&nbsp;разборы.</p></details>
+    <details><summary>Насколько это откровенно?</summary><p>Курс 18+. О&nbsp;сексе мы&nbsp;пишем прямо и&nbsp;без&nbsp;стыдливых слов, но&nbsp;без&nbsp;пошлости.</p></details>
+    <details><summary>Это заменит врача или&nbsp;психолога?</summary><p>Нет. В&nbsp;каждом разборе сказано, когда идти к&nbsp;врачу и&nbsp;к&nbsp;какому, а&nbsp;первая консультация психолога Балансити идет к&nbsp;курсу в&nbsp;подарок.</p></details>
+    <details><summary>Хочу подарить курс?</summary><p>Для&nbsp;этого есть кнопка «Подарить» рядом с&nbsp;«Купить». Хороший подарок паре, которая ждет ребенка: про&nbsp;секс после родов им&nbsp;вряд&nbsp;ли&nbsp;расскажет <span class="nowrap">кто-то</span> еще.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="logos">
+      <img src="img/logo-nen.svg" alt="Нет, это нормально" width="58" height="26">
+      <img src="img/logo-balansity.svg" alt="Балансити" width="118" height="26">
+    </div>
+    <p>Курс издания «Нет, это нормально» и&nbsp;сервиса психологической помощи Балансити, 18+.</p>
+    <nav><a href="https://n-e-n.ru/oferta/">Оферта</a><a href="https://n-e-n.ru/privacy/">Политика конфиденциальности</a></nav>
+  </div>
+</footer>
+
+<div class="buy">
+  <div class="buy__in">
+    <a class="btn btn--buy" href="#buy">Купить за&nbsp;7&nbsp;000&nbsp;₽</a>
+    <a class="btn btn--gift" href="#gift">Подарить</a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desk = () => matchMedia('(min-width:900px)').matches;
+
+  /* появление */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -12% 0px'});
+  document.querySelectorAll('[data-rv],.cap.from-l,.cap.from-r').forEach(el => io.observe(el));
+
+  /* прогресс прокрутки: --p для кадров, --q для закрепленных сцен */
+  const flows = [...document.querySelectorAll('[data-p]')];
+  const pins = [...document.querySelectorAll('[data-pin]')];
+  const insets = (el) => el.querySelectorAll('.inset');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    for (const el of flows) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      const p = clamp((vh - r.top) / (vh + r.height));
+      el.style.setProperty('--p', p.toFixed(4));
+      insets(el).forEach(i => i.style.setProperty('--p', p.toFixed(4)));
+      el.querySelectorAll('.pnl').forEach(i => i.style.setProperty('--p', p.toFixed(4)));
+    }
+    for (const el of pins) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      const q = clamp(-r.top / (r.height - vh));
+      el.style.setProperty('--q', q.toFixed(4));
+      if (el.classList.contains('gap')) gapFrame(el, q);
+    }
+  }
+  function gapFrame(el, q) {
+    const w = el.querySelector('.gap__img').offsetWidth;
+    const far = Math.min(w * .55, innerWidth * .2), near = 3;
+    let g;
+    if (q < .42) g = far - (far - near) * ease(q / .42);
+    else if (q < .62) g = near;
+    else g = near + (far - near) * ease(clamp((q - .62) / .3));
+    el.style.setProperty('--g', g.toFixed(1) + 'px');
+    el.style.setProperty('--o1', clamp((q - .06) / .12).toFixed(3));
+    el.style.setProperty('--o2', clamp((q - .58) / .1).toFixed(3));
+    el.querySelector('.c1').style.visibility = q > .66 ? 'hidden' : 'visible';
+  }
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+    addEventListener('resize', frame);
+    frame();
+  }
+
+  /* обложка: сомнения у лиц по очереди, ее, его, потом название */
+  const her = ['Он меня больше не хочет?', 'Такая я ему не нужна?', 'Тебе противно со мной?', 'Мы теперь только мама и папа?', 'Скажу „нет“, и он уйдет?'];
+  const his = ['Она меня разлюбила?', 'А что мне теперь можно?', 'Тиме можно, а мне нет?', 'Меня здесь любит только сын?', 'Если дело не во мне, то в чем?'];
+  const kicker = document.querySelector('.kicker');
+  const slots = who => [...document.querySelectorAll(`.thought[data-who="${who}"]`)].filter(el => desk() ? !el.hasAttribute('data-mobile') : el.hasAttribute('data-mobile'));
+  if (reduce) {
+    document.querySelectorAll('.thought[data-who="a"]').forEach(el => el.innerHTML = '<span class="t">' + her[0] + '</span>');
+    document.querySelectorAll('.thought[data-who="m"]').forEach(el => el.innerHTML = '<span class="t">' + his[0] + '</span>');
+  } else {
+    let step = 0;
+    const seq = [];
+    for (let i = 0; i < 5; i++) { seq.push(['a', her[i]], ['m', his[i]]); }
+    seq.push(['t']);
+    const show = () => {
+      document.querySelectorAll('.thought').forEach(el => el.classList.remove('on'));
+      kicker.classList.remove('lit');
+      const [who, text] = seq[step % seq.length];
+      setTimeout(() => {
+        if (who === 't') kicker.classList.add('lit');
+        else slots(who).forEach(el => { el.textContent = text; el.classList.add('on'); });
+      }, 450);
+      step++;
+    };
+    show(); setInterval(show, 2600);
+  }
+
+  /* знакомые мысли: уведомления загораются сами, по одной */
+  const items = [...document.querySelectorAll('#thoughts li')].map(li => li.textContent);
+  const stack = document.getElementById('stack');
+  if (!reduce && stack) {
+    let k = 0, timer = null, live = [];
+    const push = () => {
+      const n = document.createElement('div');
+      n.className = 'note'; n.textContent = items[k % items.length]; k++;
+      stack.prepend(n); live.unshift(n);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        live.forEach((el, i) => { el.className = 'note ' + (i < 3 ? 'n' + i : 'gone'); });
+        live.filter((_, i) => i > 3).forEach(el => el.remove());
+        live = live.slice(0, 4);
+      }));
+    };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) { push(); timer = setInterval(push, 1900); }
+      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }, {threshold: .35}).observe(stack.closest('.night'));
+  }
+
+  /* цифры набегают */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    if (reduce) return;
+    const to = +el.dataset.count; el.textContent = '0';
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now();
+      const run = t => { const k = clamp((t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); };
+      requestAnimationFrame(run);
+    }, {threshold: .6}).observe(el);
+  });
+
+  /* пролог: читать, слушать, смотреть, свернуть */
+  const tabs = [...document.querySelectorAll('.modes [role=tab]')];
+  const fold = document.getElementById('fold');
+  const read = document.getElementById('m-read');
+  const video = document.querySelector('#m-watch video');
+  const select = id => {
+    tabs.forEach(t => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    fold.hidden = id !== 'm-read'; fold.setAttribute('aria-expanded', id === 'm-read');
+    if (id === 'm-watch' && !video.src) { video.src = video.dataset.src; }
+    if (id !== 'm-watch' && !video.paused) video.pause();
+    if (id !== 'm-listen') { const a = document.querySelector('#m-listen audio'); if (!a.paused) a.pause(); }
+    frame();
+  };
+  tabs.forEach(t => t.addEventListener('click', () => select(t.getAttribute('aria-controls'))));
+  fold.addEventListener('click', () => {
+    read.hidden = true; fold.hidden = true;
+    tabs[0].setAttribute('aria-selected', false);
+    document.getElementById('prolog').scrollIntoView({block: 'start'});
+    frame();
+  });
+})();
+</script>
+</body>
+</html>
